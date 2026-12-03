@@ -62,4 +62,26 @@ namespace Sistema
         }
 
     }
+    public static class PazymysRules
+{
+    public const int MinPazymys = 1;
+    public const int MaxPazymys = 10;
+
+    public static bool IsValidPazymys(int pazymys) =>
+        pazymys >= MinPazymys && pazymys <= MaxPazymys;
+
+    public static void ValidateInsertInput(int studentasId, int dalykasId, int pazymysReiksme)
+    {
+        if (studentasId <= 0)
+            throw new ArgumentOutOfRangeException(nameof(studentasId), "Studento ID turi būti teigiamas.");
+
+        if (dalykasId <= 0)
+            throw new ArgumentOutOfRangeException(nameof(dalykasId), "Dalyko ID turi būti teigiamas.");
+
+        if (!IsValidPazymys(pazymysReiksme))
+            throw new ArgumentOutOfRangeException(nameof(pazymysReiksme), "Pažymys turi būti nuo 1 iki 10.");
+    }
+
+    public static bool WasSingleRowAffected(int affectedRows) => affectedRows == 1;
+}
 }
