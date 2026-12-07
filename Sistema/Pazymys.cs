@@ -1,24 +1,19 @@
 ﻿using MySql.Data.MySqlClient;
 using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Sistema
 {
-    public interface IPazymysRepository
+    internal class Pazymys
     {
-        DataTable GetPazymiai(MySqlCommand command);
-        int InsertPazymys(int studentasId, int dalykasId, int pazymysReiksme);
-        int DeletePazymys(int studentasId, int dalykasId, int pazymysReiksme);
-    }
-
-    internal class MySqlPazymysRepository : IPazymysRepository
-    {
-        private readonly MY_DB db = new MY_DB();
-
+        MY_DB db = new MY_DB();
+        
         public DataTable GetPazymiai(MySqlCommand command)
         {
-            ArgumentNullException.ThrowIfNull(command);
-
             command.Connection = db.getConnection;
             MySqlDataAdapter adapter = new MySqlDataAdapter(command);
             DataTable table = new DataTable();
@@ -26,9 +21,10 @@ namespace Sistema
             return table;
         }
 
-        public int InsertPazymys(int studentasId, int dalykasId, int pazymysReiksme)
+
+        public bool InsertPazymys(int studentasId, int dalykasId, int pazymysReiksme)
         {
-            using MySqlCommand cmd = new MySqlCommand(
+            MySqlCommand cmd = new MySqlCommand(
                 "INSERT INTO `pažymys`(`Dėstytojo įvestas pažymys`, `Dalykas ID`, `Studentas ID`) " +
                 "VALUES (@p, @dalykasId, @studentasId)",
                 db.getConnection);
@@ -38,19 +34,16 @@ namespace Sistema
             cmd.Parameters.Add("@studentasId", MySqlDbType.Int32).Value = studentasId;
 
             db.openConnection();
-            try
-            {
-                return cmd.ExecuteNonQuery();
-            }
-            finally
-            {
-                db.closeConnection();
-            }
+            bool ok = cmd.ExecuteNonQuery() == 1;
+            db.closeConnection();
+            return ok;
         }
 
-        public int DeletePazymys(int studentasId, int dalykasId, int pazymysReiksme)
+
+
+        public bool DeletePazymys(int studentasId, int dalykasId, int pazymysReiksme)
         {
-            using MySqlCommand cmd = new MySqlCommand(
+            MySqlCommand cmd = new MySqlCommand(
                 "DELETE FROM `pažymys` " +
                 "WHERE `Studentas ID` = @studentasId " +
                 "AND `Dalykas ID` = @dalykasId " +
@@ -63,52 +56,13 @@ namespace Sistema
             cmd.Parameters.Add("@paz", MySqlDbType.Int32).Value = pazymysReiksme;
 
             db.openConnection();
-            try
-            {
-                return cmd.ExecuteNonQuery();
-            }
-            finally
-            {
-                db.closeConnection();
-            }
+            bool ok = cmd.ExecuteNonQuery() == 1;
+            db.closeConnection();
+            return ok;
         }
+
     }
-
-    internal class Pazymys
-    {
-        private readonly IPazymysRepository _repository;
-
-        public Pazymys() : this(new MySqlPazymysRepository())
-        {
-        }
-
-        internal Pazymys(IPazymysRepository repository)
-        {
-            _repository = repository ?? throw new ArgumentNullException(nameof(repository));
-        }
-
-        public DataTable GetPazymiai(MySqlCommand command)
-        {
-            ArgumentNullException.ThrowIfNull(command);
-            return _repository.GetPazymiai(command);
-        }
-
-        public bool InsertPazymys(int studentasId, int dalykasId, int pazymysReiksme)
-        {
-            PazymysRules.ValidateInsertInput(studentasId, dalykasId, pazymysReiksme);
-            int affectedRows = _repository.InsertPazymys(studentasId, dalykasId, pazymysReiksme);
-            return PazymysRules.WasSingleRowAffected(affectedRows);
-        }
-
-        public bool DeletePazymys(int studentasId, int dalykasId, int pazymysReiksme)
-        {
-            PazymysRules.ValidateInsertInput(studentasId, dalykasId, pazymysReiksme);
-            int affectedRows = _repository.DeletePazymys(studentasId, dalykasId, pazymysReiksme);
-            return PazymysRules.WasSingleRowAffected(affectedRows);
-        }
-    }
-
-    public static class PazymysRules
+ public static class PazymysRules
     {
         public const int MinPazymys = 1;
         public const int MaxPazymys = 10;

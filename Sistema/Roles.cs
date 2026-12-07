@@ -14,27 +14,21 @@ namespace Sistema
             if (IsAdministratorius(conn, prisijungimasID))
                 return "Administratorius";
             if (IsDestytojas(conn, prisijungimasID))
-                return "Destytojas";
+                return "Dėstytojas";
             if (IsStudentas(conn, prisijungimasID))
                 return "Studentas";
 
             return null;
         }
 
-        private static bool IsAdministratorius(MySqlConnection conn, int id)
-        {
-            return Exists(conn, "SELECT 1 FROM administratorius WHERE PrisijungimasID=@id LIMIT 1", id);
-        }
+        private static bool IsAdministratorius(MySqlConnection conn, int id) =>
+    Exists(conn, "SELECT 1 FROM administratorius WHERE `Prisijungimas ID`=@id LIMIT 1", id);
 
-        private static bool IsDestytojas(MySqlConnection conn, int id)
-        {
-            return Exists(conn, "SELECT 1 FROM destytojas WHERE PrisijungimasID=@id LIMIT 1", id);
-        }
+        private static bool IsDestytojas(MySqlConnection conn, int id) =>
+            Exists(conn, "SELECT 1 FROM dėstytojas WHERE `Prisijungimas ID`=@id LIMIT 1", id);
 
-        private static bool IsStudentas(MySqlConnection conn, int id)
-        {
-            return Exists(conn, "SELECT 1 FROM studentas WHERE PrisijungimasID=@id LIMIT 1", id);
-        }
+        private static bool IsStudentas(MySqlConnection conn, int id) =>
+            Exists(conn, "SELECT 1 FROM studentas WHERE `Prisijungimas ID`=@id LIMIT 1", id);
 
         private static bool Exists(MySqlConnection conn, string sql, int id)
         {

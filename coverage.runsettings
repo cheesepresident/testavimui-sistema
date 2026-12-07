@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <!-- Only measure Sistema (exclude test assemblies and WinForms UI) -->
+          <Include>[Sistema]*</Include>
+          <Exclude>[Sistema.Tests]*,[Sistema.WinForms]*</Exclude>
+          <ExcludeByFile>**/*.Designer.cs,**/Program.cs</ExcludeByFile>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

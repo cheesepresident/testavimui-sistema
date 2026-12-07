@@ -1,3 +1,4 @@
+using Sistema;
 
 namespace Sistema.Tests;
 public class PrisijungimasTests

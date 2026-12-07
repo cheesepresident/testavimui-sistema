@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Library</OutputType>
     <UserSecretsId>be2b6c2c-0888-4eb4-9996-b5b43c915d0b</UserSecretsId>
   </PropertyGroup>
 
