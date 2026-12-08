@@ -7,8 +7,7 @@ namespace Sistema.IntegrationTests;
 
 public class RolesIntegrationTests : IDisposable
 {
-    private const string ConnectionString =
-        "server=localhost;port=3306;database=ais;username=root;password=;";
+    private const string ConnectionString = "server=localhost;port=3306;database=ais;username=root;password=;";
 
     private const int TestUserId = 99950;
     private readonly MySqlConnection _conn;
@@ -68,71 +67,70 @@ public class RolesIntegrationTests : IDisposable
         _conn.Dispose();
     }
 
- private void EnsureParentLoginRow(int id)
-{
-    // Adjust column names (e.g. Slaptažodis / Rolė) if your `prisijungimas` table has extra NOT NULL columns
-    using var cmd = new MySqlCommand(
-        "INSERT IGNORE INTO `prisijungimas` (`Prisijungimas ID`, `Vardas`) VALUES (@id, @vardas)",
-        _conn);
-    cmd.Parameters.AddWithValue("@id", id);
-    cmd.Parameters.AddWithValue("@vardas", $"test_user_{id}");
-    cmd.ExecuteNonQuery();
-}
-
-private void InsertRow(string table, int id)
-{
-    EnsureParentLoginRow(id);
-
-    if (table == "administratorius")
+    private void EnsureParentLoginRow(int id)
     {
         using var cmd = new MySqlCommand(
-            "INSERT INTO `administratorius` (`Administratorius ID`, `Elektroninis paštas`, `Prisijungimas ID`) " +
-            "VALUES (@pk, @email, @id)",
+            "INSERT IGNORE INTO `prisijungimas` (`Prisijungimas ID`, `Vardas`) VALUES (@id, @vardas)",
             _conn);
-        cmd.Parameters.AddWithValue("@pk", id);
-        cmd.Parameters.AddWithValue("@email", $"test_{id}@example.com");
         cmd.Parameters.AddWithValue("@id", id);
+        cmd.Parameters.AddWithValue("@vardas", $"test_user_{id}");
         cmd.ExecuteNonQuery();
-        return;
     }
 
-    if (table == "dėstytojas")
+    private void InsertRow(string table, int id)
     {
-        using var cmd = new MySqlCommand(
-            "INSERT INTO `dėstytojas` (`Dėstytojas ID`, `Prisijungimas ID`) VALUES (@pk, @id)",
-            _conn);
-        cmd.Parameters.AddWithValue("@pk", id);
-        cmd.Parameters.AddWithValue("@id", id);
-        cmd.ExecuteNonQuery();
-        return;
+        EnsureParentLoginRow(id);
+
+        if (table == "administratorius")
+        {
+            using var cmd = new MySqlCommand(
+                "INSERT INTO `administratorius` (`Administratorius ID`, `Elektroninis paštas`, `Prisijungimas ID`) " +
+                "VALUES (@pk, @email, @id)",
+                _conn);
+            cmd.Parameters.AddWithValue("@pk", id);
+            cmd.Parameters.AddWithValue("@email", $"test_{id}@example.com");
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.ExecuteNonQuery();
+            return;
+        }
+
+        if (table == "dėstytojas")
+        {
+            using var cmd = new MySqlCommand(
+                "INSERT INTO `dėstytojas` (`Dėstytojas ID`, `Prisijungimas ID`) VALUES (@pk, @id)",
+                _conn);
+            cmd.Parameters.AddWithValue("@pk", id);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.ExecuteNonQuery();
+            return;
+        }
+
+        if (table == "studentas")
+        {
+            using var cmd = new MySqlCommand(
+                "INSERT INTO `studentas` (`Studentas ID`, `Prisijungimas ID`) VALUES (@pk, @id)",
+                _conn);
+            cmd.Parameters.AddWithValue("@pk", id);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.ExecuteNonQuery();
+        }
     }
 
-    if (table == "studentas")
+    private void Cleanup()
     {
-        using var cmd = new MySqlCommand(
-            "INSERT INTO `studentas` (`Studentas ID`, `Prisijungimas ID`) VALUES (@pk, @id)",
-            _conn);
-        cmd.Parameters.AddWithValue("@pk", id);
-        cmd.Parameters.AddWithValue("@id", id);
-        cmd.ExecuteNonQuery();
-    }
-}
+        foreach (string table in new[] { "administratorius", "dėstytojas", "studentas" })
+        {
+            using var cmd = new MySqlCommand(
+                $"DELETE FROM `{table}` WHERE `Prisijungimas ID` = @id",
+                _conn);
+            cmd.Parameters.AddWithValue("@id", TestUserId);
+            cmd.ExecuteNonQuery();
+        }
 
-private void Cleanup()
-{
-    foreach (string table in new[] { "administratorius", "dėstytojas", "studentas" })
-    {
-        using var cmd = new MySqlCommand(
-            $"DELETE FROM `{table}` WHERE `Prisijungimas ID` = @id",
+        using var deleteLogin = new MySqlCommand(
+            "DELETE FROM `prisijungimas` WHERE `Prisijungimas ID` = @id",
             _conn);
-        cmd.Parameters.AddWithValue("@id", TestUserId);
-        cmd.ExecuteNonQuery();
+        deleteLogin.Parameters.AddWithValue("@id", TestUserId);
+        deleteLogin.ExecuteNonQuery();
     }
-
-    using var deleteLogin = new MySqlCommand(
-        "DELETE FROM `prisijungimas` WHERE `Prisijungimas ID` = @id",
-        _conn);
-    deleteLogin.Parameters.AddWithValue("@id", TestUserId);
-    deleteLogin.ExecuteNonQuery();
-}
-}
+    }
