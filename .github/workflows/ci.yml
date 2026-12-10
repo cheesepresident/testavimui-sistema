@@ -10,81 +10,39 @@ jobs:
   test-and-coverage:
     runs-on: windows-latest
 
-    permissions:
-      contents: read
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
 
-      - name: Setup .NET SDK
-        uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "9.0.x"
 
-      - name: Install and start MySQL on Windows
+      - name: Start MySQL and load database
         shell: pwsh
         run: |
           choco install mysql -y --no-progress
+          $env:PATH += ";C:\tools\mysql\bin;C:\Program Files\MySQL\MySQL Server 8.4\bin"
+          mysqld --initialize-insecure --user=root
+          Start-Process mysqld -ArgumentList "--user=root" -WindowStyle Hidden
+          Start-Sleep -Seconds 5
+          mysql -u root -e "CREATE DATABASE IF NOT EXISTS ais;"
+          Get-Content "ais(2).sql" -Raw | mysql -u root ais
 
-          $mysqlBin = Get-ChildItem -Path "C:\Program Files\MySQL" -Filter "mysql.exe" -Recurse -ErrorAction SilentlyContinue |
-            Select-Object -First 1 -ExpandProperty DirectoryName
-          if ($mysqlBin) {
-            $env:PATH = "$mysqlBin;$env:PATH"
-            "PATH=$mysqlBin;$($env:PATH)" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-          }
+      - name: Test with coverage
+        run: dotnet test --configuration Release --collect:"XPlat Code Coverage" --results-directory ./TestResults
 
-          $svc = Get-Service -Name "MySQL*" -ErrorAction SilentlyContinue | Select-Object -First 1
-          if ($svc) {
-            Start-Service -Name $svc.Name
-          } else {
-            mysqld --initialize-insecure --user=root
-            Start-Process -FilePath "mysqld" -ArgumentList "--user=root" -WindowStyle Hidden
-          }
-
-          for ($i = 0; $i -lt 30; $i++) {
-            mysqladmin ping -h 127.0.0.1 -P 3306 -u root --silent 2>$null
-            if ($LASTEXITCODE -eq 0) { break }
-            Start-Sleep -Seconds 1
-          }
-
-          mysql -h 127.0.0.1 -P 3306 -u root -e "CREATE DATABASE IF NOT EXISTS ais CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-          Get-Content -Path "ais(2).sql" -Raw | mysql -h 127.0.0.1 -P 3306 -u root ais
-
-      - name: Restore dependencies
-        run: dotnet restore
-
-      - name: Build solution
-        run: dotnet build --no-restore --configuration Release
-
-      - name: Run tests with code coverage
-        run: >
-          dotnet test --no-build --configuration Release
-          --collect:"XPlat Code Coverage"
-          --results-directory ./TestResults
-
-      - name: Summarize code coverage
+      - name: Coverage summary
+        if: always()
         shell: pwsh
         run: |
-          $reports = Get-ChildItem -Path "./TestResults" -Filter "coverage.cobertura.xml" -Recurse
-          if (-not $reports) {
-            Write-Warning "No coverage.cobertura.xml files found."
-            exit 0
+          Get-ChildItem ./TestResults -Filter coverage.cobertura.xml -Recurse | ForEach-Object {
+            [xml]$x = Get-Content $_.FullName
+            $line = [math]::Round([double]$x.coverage.'line-rate' * 100, 2)
+            $branch = [math]::Round([double]$x.coverage.'branch-rate' * 100, 2)
+            "### Coverage ($($_.Name))`n- Line: **$line%**`n- Branch: **$branch%**" | Out-File $env:GITHUB_STEP_SUMMARY -Append
           }
 
-          $lines = @("### Code Coverage Summary", "", "| File | Line Rate | Branch Rate |", "| --- | --- | --- |")
-          foreach ($file in $reports) {
-            [xml]$xml = Get-Content -Path $file.FullName
-            $linePct = [math]::Round(([double]$xml.coverage.'line-rate') * 100, 2)
-            $branchPct = [math]::Round(([double]$xml.coverage.'branch-rate') * 100, 2)
-            $lines += "| $($file.Name) | ${linePct}% | ${branchPct}% |"
-          }
-
-          $summary = $lines -join "`n"
-          Write-Output $summary
-          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value $summary
-
-      - name: Upload coverage report artifact
+      - name: Upload coverage
         if: always()
         uses: actions/upload-artifact@v7
         with:

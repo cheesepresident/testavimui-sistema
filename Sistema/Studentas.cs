@@ -15,7 +15,7 @@ namespace Sistema
         public int StudentasID { get; set; }
         public string Vardas { get; set; }
         public string Pavarde { get; set; }
-        public string ElPastas { get; set; }
+        public  string ElPastas { get; set; }
         public string GrupesId { get; set; }
 
         MY_DB db = new MY_DB();
