@@ -7,130 +7,130 @@ namespace Sistema.IntegrationTests
 {
     public class PazymysTests : IDisposable
     {
-        // Replace with valid seed IDs from your test database if foreign keys apply
-        private const int TestStudentasId = 999001;
-        private const int TestDalykasId = 999001;
-
         internal MY_DB Db { get; } = new MY_DB();
-        private readonly Pazymys _pazymys;
+        private readonly Pazymys _pazymys = new Pazymys();
+
+        private readonly int _prisijungimasId;
+        private readonly int _destytojasId;
+        private readonly int _dalykasId;
+        private readonly int _studentasId;
 
         public PazymysTests()
         {
-            Cleanup();
-            _pazymys = new Pazymys();
-        }
+            _destytojasId = InsertAndGetId(
+                "INSERT INTO `dėstytojas` (`Vardas`, `Pavardė`) VALUES ('Test', @pav); SELECT LAST_INSERT_ID();",
+                cmd => cmd.Parameters.Add("@pav", MySqlDbType.VarChar).Value = $"Dest_{Guid.NewGuid():N}");
 
-        private void Cleanup()
-        {
-            using var cmd = new MySqlCommand(
-                "DELETE FROM `pažymys` WHERE `Studentas ID` = @studentasId AND `Dalykas ID` = @dalykasId",
-                Db.getConnection);
+            _dalykasId = InsertAndGetId(
+                "INSERT INTO `dalykas` (`Pavadinimas`, `Dėstytojas ID`) VALUES (@pav, @did); SELECT LAST_INSERT_ID();",
+                cmd =>
+                {
+                    cmd.Parameters.Add("@pav", MySqlDbType.VarChar).Value = $"Dal_{Guid.NewGuid():N}";
+                    cmd.Parameters.Add("@did", MySqlDbType.Int32).Value = _destytojasId;
+                });
 
-            cmd.Parameters.Add("@studentasId", MySqlDbType.Int32).Value = TestStudentasId;
-            cmd.Parameters.Add("@dalykasId", MySqlDbType.Int32).Value = TestDalykasId;
+            _prisijungimasId = InsertAndGetId(
+                "INSERT INTO `prisijungimas` (`Vardas`, `Slaptažodis`, `Role`) VALUES (@vardas, 'TestPass123!', 'Studentas'); SELECT LAST_INSERT_ID();",
+                cmd => cmd.Parameters.Add("@vardas", MySqlDbType.VarChar).Value = $"test_{Guid.NewGuid():N}");
 
-            Db.openConnection();
-            cmd.ExecuteNonQuery();
-            Db.closeConnection();
+            _studentasId = InsertAndGetId(
+                "INSERT INTO `studentas` (`Vardas`, `Pavardė`, `Elektroninis paštas`, `Prisijungimas ID`) VALUES ('Test', @pav, @email, @pid); SELECT LAST_INSERT_ID();",
+                cmd =>
+                {
+                    string token = Guid.NewGuid().ToString("N");
+                    cmd.Parameters.Add("@pav", MySqlDbType.VarChar).Value = $"Stud_{token}";
+                    cmd.Parameters.Add("@email", MySqlDbType.VarChar).Value = $"test_{token}@stud.ais.lt";
+                    cmd.Parameters.Add("@pid", MySqlDbType.Int32).Value = _prisijungimasId;
+                });
         }
 
         public void Dispose()
         {
-            Cleanup();
+            Exec("DELETE FROM `pažymys` WHERE `Studentas ID` = @sid AND `Dalykas ID` = @did",
+                cmd =>
+                {
+                    cmd.Parameters.Add("@sid", MySqlDbType.Int32).Value = _studentasId;
+                    cmd.Parameters.Add("@did", MySqlDbType.Int32).Value = _dalykasId;
+                });
+
+            Exec("DELETE FROM `dalykas` WHERE `Dalykas ID` = @id",
+                cmd => cmd.Parameters.Add("@id", MySqlDbType.Int32).Value = _dalykasId);
+
+            Exec("DELETE FROM `dėstytojas` WHERE `Dėstytojas ID` = @id",
+                cmd => cmd.Parameters.Add("@id", MySqlDbType.Int32).Value = _destytojasId);
+
+            Exec("DELETE FROM `studentas` WHERE `Studentas ID` = @id",
+                cmd => cmd.Parameters.Add("@id", MySqlDbType.Int32).Value = _studentasId);
+
+            Exec("DELETE FROM `prisijungimas` WHERE `Prisijungimas ID` = @id",
+                cmd => cmd.Parameters.Add("@id", MySqlDbType.Int32).Value = _prisijungimasId);
+        }
+
+        private void Exec(string sql, Action<MySqlCommand> bind)
+        {
+            using var cmd = new MySqlCommand(sql, Db.getConnection);
+            bind(cmd);
+            Db.openConnection();
+            try { cmd.ExecuteNonQuery(); }
+            finally { Db.closeConnection(); }
+        }
+
+        private int InsertAndGetId(string sql, Action<MySqlCommand> bind)
+        {
+            using var cmd = new MySqlCommand(sql, Db.getConnection);
+            bind(cmd);
+            Db.openConnection();
+            try { return Convert.ToInt32(cmd.ExecuteScalar()); }
+            finally { Db.closeConnection(); }
+        }
+
+        private DataTable GetGrades()
+        {
+            var cmd = new MySqlCommand(
+                "SELECT `Dėstytojo įvestas pažymys` FROM `pažymys` " +
+                "WHERE `Studentas ID` = @sid AND `Dalykas ID` = @did " +
+                "ORDER BY CAST(`Dėstytojo įvestas pažymys` AS SIGNED) ASC");
+            cmd.Parameters.Add("@sid", MySqlDbType.Int32).Value = _studentasId;
+            cmd.Parameters.Add("@did", MySqlDbType.Int32).Value = _dalykasId;
+            return _pazymys.GetPazymiai(cmd);
         }
 
         [Fact]
-        public void InsertPazymys_ValidData_InsertsRowAndReturnsTrue()
+        public void InsertPazymys_ValidData_InsertsRow()
         {
-            try
-            {
-                bool inserted = _pazymys.InsertPazymys(
-                    TestStudentasId,
-                    TestDalykasId,
-                    9);
+            Assert.True(_pazymys.InsertPazymys(_studentasId, _dalykasId, 9));
 
-                Assert.True(inserted);
-
-                var selectCmd = new MySqlCommand(
-                    "SELECT `Dėstytojo įvestas pažymys`, `Dalykas ID`, `Studentas ID` " +
-                    "FROM `pažymys` " +
-                    "WHERE `Studentas ID` = @studentasId AND `Dalykas ID` = @dalykasId");
-                selectCmd.Parameters.Add("@studentasId", MySqlDbType.Int32).Value = TestStudentasId;
-                selectCmd.Parameters.Add("@dalykasId", MySqlDbType.Int32).Value = TestDalykasId;
-
-                DataTable rows = _pazymys.GetPazymiai(selectCmd);
-
-                Assert.Single(rows.Rows);
-                Assert.Equal(9, Convert.ToInt32(rows.Rows[0]["Dėstytojo įvestas pažymys"]));
-                Assert.Equal(TestDalykasId, Convert.ToInt32(rows.Rows[0]["Dalykas ID"]));
-                Assert.Equal(TestStudentasId, Convert.ToInt32(rows.Rows[0]["Studentas ID"]));
-            }
-            finally
-            {
-                Cleanup();
-            }
+            var rows = GetGrades();
+            Assert.Single(rows.Rows);
+            Assert.Equal(9, Convert.ToInt32(rows.Rows[0]["Dėstytojo įvestas pažymys"]));
         }
 
         [Fact]
-        public void GetPazymiai_MultipleGradesForStudent_ReturnsExpectedRows()
+        public void GetPazymiai_MultipleGrades_ReturnsAll()
         {
-            try
-            {
-                Assert.True(_pazymys.InsertPazymys(TestStudentasId, TestDalykasId, 7));
-                Assert.True(_pazymys.InsertPazymys(TestStudentasId, TestDalykasId, 10));
+            Assert.True(_pazymys.InsertPazymys(_studentasId, _dalykasId, 7));
+            Assert.True(_pazymys.InsertPazymys(_studentasId, _dalykasId, 10));
 
-                var selectCmd = new MySqlCommand(
-                    "SELECT `Dėstytojo įvestas pažymys` " +
-                    "FROM `pažymys` " +
-                    "WHERE `Studentas ID` = @studentasId AND `Dalykas ID` = @dalykasId " +
-                    "ORDER BY `Dėstytojo įvestas pažymys` ASC");
-                selectCmd.Parameters.Add("@studentasId", MySqlDbType.Int32).Value = TestStudentasId;
-                selectCmd.Parameters.Add("@dalykasId", MySqlDbType.Int32).Value = TestDalykasId;
-
-                DataTable result = _pazymys.GetPazymiai(selectCmd);
-
-                Assert.Equal(2, result.Rows.Count);
-                Assert.Equal(7, Convert.ToInt32(result.Rows[0]["Dėstytojo įvestas pažymys"]));
-                Assert.Equal(10, Convert.ToInt32(result.Rows[1]["Dėstytojo įvestas pažymys"]));
-            }
-            finally
-            {
-                Cleanup();
-            }
+            var rows = GetGrades();
+            Assert.Equal(2, rows.Rows.Count);
+            Assert.Equal(7, Convert.ToInt32(rows.Rows[0]["Dėstytojo įvestas pažymys"]));
+            Assert.Equal(10, Convert.ToInt32(rows.Rows[1]["Dėstytojo įvestas pažymys"]));
         }
 
         [Fact]
-        public void DeletePazymys_ExistingRowWithLimitOne_DeletesOnlyOneMatchingRow()
+        public void DeletePazymys_ExistingRow_DeletesOnlyOne()
         {
-            try
-            {
-                Assert.True(_pazymys.InsertPazymys(TestStudentasId, TestDalykasId, 8));
-                Assert.True(_pazymys.InsertPazymys(TestStudentasId, TestDalykasId, 8));
+            Assert.True(_pazymys.InsertPazymys(_studentasId, _dalykasId, 8));
+            Assert.True(_pazymys.InsertPazymys(_studentasId, _dalykasId, 8));
 
-                bool deleted = _pazymys.DeletePazymys(TestStudentasId, TestDalykasId, 8);
-                Assert.True(deleted);
-
-                var selectCmd = new MySqlCommand(
-                    "SELECT `Dėstytojo įvestas pažymys` " +
-                    "FROM `pažymys` " +
-                    "WHERE `Studentas ID` = @studentasId AND `Dalykas ID` = @dalykasId");
-                selectCmd.Parameters.Add("@studentasId", MySqlDbType.Int32).Value = TestStudentasId;
-                selectCmd.Parameters.Add("@dalykasId", MySqlDbType.Int32).Value = TestDalykasId;
-
-                DataTable remaining = _pazymys.GetPazymiai(selectCmd);
-                Assert.Single(remaining.Rows);
-            }
-            finally
-            {
-                Cleanup();
-            }
+            Assert.True(_pazymys.DeletePazymys(_studentasId, _dalykasId, 8));
+            Assert.Single(GetGrades().Rows);
         }
 
         [Fact]
-        public void DeletePazymys_NonExistentRow_ReturnsFalse()
+        public void DeletePazymys_MissingRow_ReturnsFalse()
         {
-            bool deleted = _pazymys.DeletePazymys(TestStudentasId, TestDalykasId, 5);
-            Assert.False(deleted);
+            Assert.False(_pazymys.DeletePazymys(_studentasId, _dalykasId, 5));
         }
     }
 }
