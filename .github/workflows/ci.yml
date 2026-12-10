@@ -64,12 +64,25 @@ jobs:
           --results-directory ./TestResults
 
       - name: Summarize code coverage
-        uses: irongut/CodeCoverageSummary@v1.3.0
-        with:
-          filename: "./TestResults/**/coverage.cobertura.xml"
-          output: both
-          format: markdown
-          thresholds: "50 75"
+        shell: pwsh
+        run: |
+          $reports = Get-ChildItem -Path "./TestResults" -Filter "coverage.cobertura.xml" -Recurse
+          if (-not $reports) {
+            Write-Warning "No coverage.cobertura.xml files found."
+            exit 0
+          }
+
+          $lines = @("### Code Coverage Summary", "", "| File | Line Rate | Branch Rate |", "| --- | --- | --- |")
+          foreach ($file in $reports) {
+            [xml]$xml = Get-Content -Path $file.FullName
+            $linePct = [math]::Round(([double]$xml.coverage.'line-rate') * 100, 2)
+            $branchPct = [math]::Round(([double]$xml.coverage.'branch-rate') * 100, 2)
+            $lines += "| $($file.Name) | ${linePct}% | ${branchPct}% |"
+          }
+
+          $summary = $lines -join "`n"
+          Write-Output $summary
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value $summary
 
       - name: Upload coverage report artifact
         if: always()
