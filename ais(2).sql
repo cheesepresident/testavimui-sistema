@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 08, 2026 at 07:56 PM
+-- Generation Time: Dec 10, 2026 at 09:02 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.3.28
 
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS `dalykas` (
   `Dėstytojas ID` int NOT NULL,
   PRIMARY KEY (`Dalykas ID`),
   KEY `FK_dalykas_Dėstytojas ID2` (`Dėstytojas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `dalykas`
@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS `dėstytojas` (
   `Prisijungimas ID` int DEFAULT NULL,
   PRIMARY KEY (`Dėstytojas ID`),
   KEY `FK_dėstytojas_Prisijungimas ID` (`Prisijungimas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=865395 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=865403 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `dėstytojas`
@@ -198,7 +198,7 @@ CREATE TABLE IF NOT EXISTS `pažymys` (
   PRIMARY KEY (`Pažymys ID`),
   KEY `FK_pažymys_Dalykas ID2` (`Dalykas ID`),
   KEY `FK_pažymys_Studentas ID` (`Studentas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=45 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `pažymys`
@@ -243,7 +243,7 @@ CREATE TABLE IF NOT EXISTS `prisijungimas` (
   `Slaptažodis` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `Role` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`Prisijungimas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=99955 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=99963 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `prisijungimas`
@@ -317,11 +317,11 @@ CREATE TABLE IF NOT EXISTS `studentas` (
   `Vardas` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `Pavardė` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `Elektroninis paštas` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `Prisijungimas ID` int NOT NULL,
+  `Prisijungimas ID` int NOT NULL DEFAULT '1',
   PRIMARY KEY (`Studentas ID`),
   UNIQUE KEY `uq_studentas_el_pastas` (`Elektroninis paštas`),
   KEY `FK_studentas_Prisijungimas ID2` (`Prisijungimas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=99958 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=99970 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `studentas`
