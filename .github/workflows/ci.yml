@@ -13,20 +13,6 @@ jobs:
     permissions:
       contents: read
 
-    services:
-      mysql:
-        image: mysql:8.4
-        env:
-          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
-          MYSQL_DATABASE: ais
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mysqladmin ping -h localhost --silent"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=5
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -36,10 +22,34 @@ jobs:
         with:
           dotnet-version: "9.0.x"
 
-      - name: Import database dump
+      - name: Install and start MySQL on Windows
         shell: pwsh
         run: |
-          Get-Content -Path "ais.sql" -Raw | mysql -h 127.0.0.1 -P 3306 -u root ais
+          choco install mysql -y --no-progress
+
+          $mysqlBin = Get-ChildItem -Path "C:\Program Files\MySQL" -Filter "mysql.exe" -Recurse -ErrorAction SilentlyContinue |
+            Select-Object -First 1 -ExpandProperty DirectoryName
+          if ($mysqlBin) {
+            $env:PATH = "$mysqlBin;$env:PATH"
+            "PATH=$mysqlBin;$($env:PATH)" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          }
+
+          $svc = Get-Service -Name "MySQL*" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($svc) {
+            Start-Service -Name $svc.Name
+          } else {
+            mysqld --initialize-insecure --user=root
+            Start-Process -FilePath "mysqld" -ArgumentList "--user=root" -WindowStyle Hidden
+          }
+
+          for ($i = 0; $i -lt 30; $i++) {
+            mysqladmin ping -h 127.0.0.1 -P 3306 -u root --silent 2>$null
+            if ($LASTEXITCODE -eq 0) { break }
+            Start-Sleep -Seconds 1
+          }
+
+          mysql -h 127.0.0.1 -P 3306 -u root -e "CREATE DATABASE IF NOT EXISTS ais CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+          Get-Content -Path "ais(2).sql" -Raw | mysql -h 127.0.0.1 -P 3306 -u root ais
 
       - name: Restore dependencies
         run: dotnet restore
@@ -63,7 +73,7 @@ jobs:
 
       - name: Upload coverage report artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: code-coverage-report
           path: ./TestResults/**/coverage.cobertura.xml
