@@ -13,12 +13,11 @@ namespace Sistema
         {
             if (IsAdministratorius(conn, prisijungimasID))
                 return "Administratorius";
-            if (IsDestytojas(conn, prisijungimasID))
+            else if (IsDestytojas(conn, prisijungimasID))
                 return "Dėstytojas";
-            if (IsStudentas(conn, prisijungimasID))
+            else if (IsStudentas(conn, prisijungimasID))
                 return "Studentas";
-
-            return null;
+            else return null;
         }
 
         private static bool IsAdministratorius(MySqlConnection conn, int id) =>
