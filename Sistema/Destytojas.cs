@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Sistema
 {
-    internal class Destytojas
+    public class Destytojas
     {  
         public int DestytojasID { get; set; }
         public string vardas { get; set; }

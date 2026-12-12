@@ -7,7 +7,7 @@ using MySql.Data.MySqlClient;
 
 namespace Sistema
 {
-    internal class Roles
+    public class Roles
     {
         public static string GetRole(MySqlConnection conn, int prisijungimasID)
         {

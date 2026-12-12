@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Sistema
 {
-    internal class Pazymys
+    public class Pazymys
     {
         MY_DB db = new MY_DB();
         

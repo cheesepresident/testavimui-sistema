@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Sistema
 {
-    internal class Grupe
+    public class Grupe
     {
         public int GrupeID { get; set; }
         public string GrupesPavadinimas { get; set; }

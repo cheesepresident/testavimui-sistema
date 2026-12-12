@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Sistema\Sistema.csproj" />
+    <ProjectReference Include="..\Sistema.WinForms\Sistema.csproj" />
   </ItemGroup>
 
   <ItemGroup>

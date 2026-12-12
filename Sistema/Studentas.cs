@@ -9,7 +9,7 @@ using System.Data;
 using System.Net.Mail;
 namespace Sistema
 {
-    internal class Studentas
+    public class Studentas
     {
         private const int MySqlDuplicateEntryError = 1062;
         public int StudentasID { get; set; }

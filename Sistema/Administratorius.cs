@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Sistema
 {
-    internal class Administratorius
+    public class Administratorius
     {
         public int AdministratoriusID { get; set; }
         public string Vardas { get; set; }

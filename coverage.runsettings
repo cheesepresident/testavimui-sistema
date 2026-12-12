@@ -4,10 +4,9 @@
     <DataCollectors>
       <DataCollector friendlyName="XPlat Code Coverage">
         <Configuration>
-          <!-- Only measure Sistema (exclude test assemblies and WinForms UI) -->
           <Include>[Sistema]*</Include>
-          <Exclude>[Sistema.Tests]*,[Sistema.WinForms]*</Exclude>
-          <ExcludeByFile>**/*.Designer.cs,**/Program.cs</ExcludeByFile>
+          <Exclude>[Sistema.Tests]*,[Sistema.IntegrationTests]*,[Sistema]*Form*,[Sistema]*Sarasas,[Sistema]*Prideti*,[Sistema]*Prid*,[Sistema]Sistema.WinForms.*</Exclude>
+          <ExcludeByFile>**/*.Designer.cs,**/Program.cs,**/WinForms/**,**/*.resx</ExcludeByFile>
         </Configuration>
       </DataCollector>
     </DataCollectors>

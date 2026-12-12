@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Sistema
 {
-    class MY_DB
+    public class MY_DB
     {
         //Database connection
         private MySqlConnection conn = new MySqlConnection("server=localhost;port=3306;database=ais;username=root;password=;");
