@@ -2,5 +2,5 @@
   <Folder Name="/Sistema.tests/">
     <Project Path="Sistema.tests/Sistema.Tests.csproj" />
   </Folder>
-  <Project Path="Sistema.WinForms/Sistema.csproj" />
+  <Project Path="Sistema.WinForms/Sistema.WinForms.csproj" />
 </Solution>
