@@ -1,0 +1,51 @@
+Summary
+  Generated on: 12/13/2026 - 2:36:49 PM
+  Coverage date: 12/13/2026 - 2:34:43 PM
+  Parser: Cobertura
+  Assemblies: 2
+  Classes: 27
+  Files: 36
+  Line coverage: 20.8%
+  Covered lines: 403
+  Uncovered lines: 1532
+  Coverable lines: 1935
+  Total lines: 3531
+  Branch coverage: 30.3% (65 of 214)
+  Covered branches: 65
+  Total branches: 214
+  Method coverage: 38.3% (77 of 201)
+  Full method coverage: 36.8% (74 of 201)
+  Covered methods: 77
+  Fully covered methods: 74
+  Total methods: 201
+
+Sistema                              89.9%
+  Sistema.Administratorius            100%
+  Sistema.Dalykas                    83.7%
+  Sistema.Destytojas                 94.2%
+  Sistema.Grupe                       100%
+  Sistema.MY_DB                       100%
+  Sistema.Pazymys                     100%
+  Sistema.PazymysRules                100%
+  Sistema.Prisijungimas               100%
+  Sistema.PrisijungimasRules          100%
+  Sistema.Properties.Resources          0%
+  Sistema.Roles                       100%
+  Sistema.Studentas                  75.3%
+  Sistema.StudentasRules             97.7%
+
+Sistema.WinForms                        0%
+  Sistema.ApplicationConfiguration      0%
+  Sistema.DalykuSarasas                 0%
+  Sistema.DestytojuSarasas              0%
+  Sistema.Form1                         0%
+  Sistema.Form2                         0%
+  Sistema.Form3                         0%
+  Sistema.Form4                         0%
+  Sistema.GrupiuSarasas                 0%
+  Sistema.PridėtiDalykacs               0%
+  Sistema.PridetiDestytoja              0%
+  Sistema.PridetiGrupe                  0%
+  Sistema.PridetiStudenta               0%
+  Sistema.Program                       0%
+  Sistema.StudentList                   0%
