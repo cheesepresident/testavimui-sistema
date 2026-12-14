@@ -58,8 +58,9 @@ namespace Sistema.Tests.Integration_Tests
             var dalykas = new Dalykas();
             string pavadinimas = UniqueName("insert");
 
-            dalykas.DestytojasID = 1;
-            dalykas.insertDalyka(pavadinimas);
+            bool inserted = dalykas.insertDalyka(pavadinimas);
+
+            Assert.True(inserted);
 
             using var cmd = new MySqlCommand(
                 "SELECT COUNT(*) FROM `dalykas` WHERE `Pavadinimas` = @p",

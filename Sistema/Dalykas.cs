@@ -27,8 +27,6 @@ namespace Sistema
             command.Parameters.Add("@gp", MySqlDbType.VarChar).Value = dalykopavadinimas;
 
 
-
-
             db.openConnection();
             int result = command.ExecuteNonQuery();
             db.closeConnection();
