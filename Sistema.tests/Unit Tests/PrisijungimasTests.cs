@@ -12,7 +12,7 @@ public class PrisijungimasTests
     [InlineData("1919191919191919191", true)]
     [InlineData("20202020202020202020", true)]
     [InlineData("212121212121212121212", false)]
-    public void IsValidSlaptazodis_CheckIfPositive(string Slaptazodis, bool expected)
+    public void IsValidSlaptazodis_CheckBoundaries(string Slaptazodis, bool expected)
     {
         Assert.Equal(expected, PrisijungimasRules.IsValidSlaptazodis(Slaptazodis));
     }
