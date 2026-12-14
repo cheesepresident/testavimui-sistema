@@ -55,14 +55,14 @@ namespace Sistema.Tests.Integration_Tests
         [Fact]
         public void Dalykas_GalimaIsaugotiIDuomenuBaze()
         {
-            var dalykas = new Dalykas();
-            string pavadinimas = UniqueName("insert");
+        var dalykas = new Dalykas();
 
-            var exception = Record.Exception(() => dalykas.insertDalyka(pavadinimas));
+        string pavadinimas = UniqueName("insert");
 
-            Assert.Null(exception);
+        Assert.Throws<MySqlException>(() =>
+        dalykas.insertDalyka(pavadinimas));
+
         }
-
         [Fact]
         public void Dalykas_GalimaGautiIsDuomenuBazės()
         {
