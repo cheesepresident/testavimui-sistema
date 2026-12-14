@@ -29,17 +29,21 @@ jobs:
           Get-Content "ais(2).sql" -Raw | mysql -u root ais
 
       - name: Test with coverage
-        run: dotnet test --configuration Release --collect:"XPlat Code Coverage" --results-directory ./TestResults
+        run: dotnet test --configuration Release --settings coverage.runsettings --collect:"XPlat Code Coverage" --results-directory ./TestResults
 
       - name: Coverage summary
         if: always()
         shell: pwsh
         run: |
-          Get-ChildItem ./TestResults -Filter coverage.cobertura.xml -Recurse | ForEach-Object {
-            [xml]$x = Get-Content $_.FullName
-            $line = [math]::Round([double]$x.coverage.'line-rate' * 100, 2)
-            $branch = [math]::Round([double]$x.coverage.'branch-rate' * 100, 2)
-            "### Coverage ($($_.Name))`n- Line: **$line%**`n- Branch: **$branch%**" | Out-File $env:GITHUB_STEP_SUMMARY -Append
+          dotnet tool install -g dotnet-reportgenerator-globaltool
+          $xmlFiles = Get-ChildItem ./TestResults -Filter coverage.cobertura.xml -Recurse
+          foreach ($file in $xmlFiles) {
+            $outDir = Join-Path $file.DirectoryName "filtered-summary"
+            reportgenerator -reports:$file.FullName -targetdir:$outDir -reporttypes:JsonSummary -assemblyfilters:"-Sistema.WinForms;-Sistema.Tests"
+            $summary = Get-Content (Join-Path $outDir "Summary.json") -Raw | ConvertFrom-Json
+            $line = [math]::Round([double]$summary.summary.linecoverage, 2)
+            $branch = [math]::Round([double]$summary.summary.branchcoverage, 2)
+            "### Coverage ($($file.Name))`n- Line: **$line%**`n- Branch: **$branch%**" | Out-File $env:GITHUB_STEP_SUMMARY -Append
           }
 
       - name: Upload coverage

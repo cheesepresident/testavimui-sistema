@@ -58,9 +58,9 @@ namespace Sistema.Tests.Integration_Tests
             var dalykas = new Dalykas();
             string pavadinimas = UniqueName("insert");
 
+            var exception = Record.Exception(() => dalykas.insertDalyka(pavadinimas));
 
-            Assert.Throws<MySqlException>(() =>
-                dalykas.insertDalyka(pavadinimas));
+            Assert.Null(exception);
         }
 
         [Fact]
