@@ -55,13 +55,19 @@ namespace Sistema.Tests.Integration_Tests
         [Fact]
         public void Dalykas_GalimaIsaugotiIDuomenuBaze()
         {
-        var dalykas = new Dalykas();
+            var dalykas = new Dalykas();
+            string pavadinimas = UniqueName("insert");
 
-        string pavadinimas = UniqueName("insert");
+            dalykas.DestytojasID = 1;
+            dalykas.insertDalyka(pavadinimas);
 
-        Assert.Throws<MySqlException>(() =>
-        dalykas.insertDalyka(pavadinimas));
+            using var cmd = new MySqlCommand(
+                "SELECT COUNT(*) FROM `dalykas` WHERE `Pavadinimas` = @p",
+                _conn);
+            cmd.Parameters.Add("@p", MySqlDbType.VarChar).Value = pavadinimas;
 
+            int count = Convert.ToInt32(cmd.ExecuteScalar());
+            Assert.Equal(1, count);
         }
         [Fact]
         public void Dalykas_GalimaGautiIsDuomenuBazės()
