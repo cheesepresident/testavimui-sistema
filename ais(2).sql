@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 10, 2026 at 09:02 PM
+-- Generation Time: Dec 14, 2026 at 03:43 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.3.28
 
@@ -30,13 +30,13 @@ SET time_zone = "+00:00";
 DROP TABLE IF EXISTS `administratorius`;
 CREATE TABLE IF NOT EXISTS `administratorius` (
   `Administratorius ID` int NOT NULL AUTO_INCREMENT,
-  `Vardas` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `Pavardė` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `Elektroninis paštas` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `Vardas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Pavardė` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Elektroninis paštas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `Prisijungimas ID` int DEFAULT NULL,
   PRIMARY KEY (`Administratorius ID`),
   KEY `FK_administratorius_Prisijungimas ID2` (`Prisijungimas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=99951 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=996951 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `administratorius`
@@ -59,11 +59,11 @@ INSERT INTO `administratorius` (`Administratorius ID`, `Vardas`, `Pavardė`, `El
 DROP TABLE IF EXISTS `dalykas`;
 CREATE TABLE IF NOT EXISTS `dalykas` (
   `Dalykas ID` int NOT NULL AUTO_INCREMENT,
-  `Pavadinimas` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `Dėstytojas ID` int NOT NULL,
+  `Pavadinimas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Dėstytojas ID` int DEFAULT NULL,
   PRIMARY KEY (`Dalykas ID`),
   KEY `FK_dalykas_Dėstytojas ID2` (`Dėstytojas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=83 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `dalykas`
@@ -90,13 +90,13 @@ INSERT INTO `dalykas` (`Dalykas ID`, `Pavadinimas`, `Dėstytojas ID`) VALUES
 DROP TABLE IF EXISTS `dėstytojas`;
 CREATE TABLE IF NOT EXISTS `dėstytojas` (
   `Dėstytojas ID` int NOT NULL AUTO_INCREMENT,
-  `Vardas` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `Pavardė` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `Elektroninis paštas` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Vardas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Pavardė` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Elektroninis paštas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `Prisijungimas ID` int DEFAULT NULL,
   PRIMARY KEY (`Dėstytojas ID`),
   KEY `FK_dėstytojas_Prisijungimas ID` (`Prisijungimas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=865403 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=995389 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `dėstytojas`
@@ -126,10 +126,10 @@ DROP TABLE IF EXISTS `grupė`;
 CREATE TABLE IF NOT EXISTS `grupė` (
   `Grupė ID` int NOT NULL AUTO_INCREMENT,
   `Studentas ID` int NOT NULL,
-  `Pavadinimas` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Pavadinimas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`Grupė ID`),
   KEY `FK_grupė_Studentas ID` (`Studentas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `grupė`
@@ -147,7 +147,21 @@ INSERT INTO `grupė` (`Grupė ID`, `Studentas ID`, `Pavadinimas`) VALUES
 (9, 9, 'PS-25C'),
 (10, 10, 'PS-25C'),
 (11, 11, 'PS-25C'),
-(12, 12, 'PS-25C');
+(12, 12, 'PS-25C'),
+(13, 1, 'integration.grupe.atnaujinta'),
+(17, 1, 'integration.grupe.command'),
+(18, 1, 'integration.grupe.atnaujinta'),
+(22, 1, 'integration.grupe.command'),
+(23, 1, 'integration.grupe.atnaujinta'),
+(27, 1, 'integration.grupe.command'),
+(28, 1, 'integration.grupe.atnaujinta'),
+(32, 1, 'integration.grupe.command'),
+(33, 1, 'integration.grupe.atnaujinta'),
+(37, 1, 'integration.grupe.command'),
+(38, 1, 'integration.grupe.atnaujinta'),
+(42, 1, 'integration.grupe.command'),
+(43, 1, 'integration.grupe.atnaujinta'),
+(47, 1, 'integration.grupe.command');
 
 -- --------------------------------------------------------
 
@@ -192,13 +206,13 @@ INSERT INTO `grupės sukūrimas` (`Grupės sukūrimas ID`, `Administratorius ID`
 DROP TABLE IF EXISTS `pažymys`;
 CREATE TABLE IF NOT EXISTS `pažymys` (
   `Pažymys ID` int NOT NULL AUTO_INCREMENT,
-  `Dėstytojo įvestas pažymys` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Dėstytojo įvestas pažymys` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `Dalykas ID` int NOT NULL,
   `Studentas ID` int NOT NULL,
   PRIMARY KEY (`Pažymys ID`),
   KEY `FK_pažymys_Dalykas ID2` (`Dalykas ID`),
   KEY `FK_pažymys_Studentas ID` (`Studentas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=45 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=80 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `pažymys`
@@ -239,11 +253,11 @@ INSERT INTO `pažymys` (`Pažymys ID`, `Dėstytojo įvestas pažymys`, `Dalykas 
 DROP TABLE IF EXISTS `prisijungimas`;
 CREATE TABLE IF NOT EXISTS `prisijungimas` (
   `Prisijungimas ID` int NOT NULL AUTO_INCREMENT,
-  `Vardas` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `Slaptažodis` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `Role` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `Vardas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Slaptažodis` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Role` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`Prisijungimas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=99963 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=996955 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `prisijungimas`
@@ -314,14 +328,14 @@ INSERT INTO `prisijungimas` (`Prisijungimas ID`, `Vardas`, `Slaptažodis`, `Role
 DROP TABLE IF EXISTS `studentas`;
 CREATE TABLE IF NOT EXISTS `studentas` (
   `Studentas ID` int NOT NULL AUTO_INCREMENT,
-  `Vardas` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `Pavardė` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `Elektroninis paštas` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Vardas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Pavardė` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Elektroninis paštas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `Prisijungimas ID` int NOT NULL DEFAULT '1',
   PRIMARY KEY (`Studentas ID`),
   UNIQUE KEY `uq_studentas_el_pastas` (`Elektroninis paštas`),
   KEY `FK_studentas_Prisijungimas ID2` (`Prisijungimas ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=99970 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=991891 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `studentas`
