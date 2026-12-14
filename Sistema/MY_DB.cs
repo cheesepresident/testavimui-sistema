@@ -12,7 +12,7 @@ namespace Sistema
     public class MY_DB
     {
         //Database connection
-        private MySqlConnection conn = new MySqlConnection("server=localhost;port=3306;database=ais;username=root;password=;");
+        private MySqlConnection conn = new MySqlConnection("server=localhost;port=3306;database=ais;username=root;password=;charset=utf8mb4;");
 
         // create a function to get the connection
         public MySqlConnection getConnection

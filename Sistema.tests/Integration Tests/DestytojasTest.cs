@@ -11,7 +11,7 @@ namespace Sistema.Tests.Integration_Tests
     public class DestytojasTest : IDisposable
     {
         private readonly string connectionString =
-            "server=localhost;port=3306;database=ais;username=root;password=;";
+           "server=localhost;port=3306;database=ais;username=root;password=;charset=utf8mb4;";
 
         private readonly Destytojas destytojas = new Destytojas();
 

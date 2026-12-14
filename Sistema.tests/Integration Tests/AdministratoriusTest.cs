@@ -10,7 +10,7 @@ namespace Sistema.Tests.Integration_Tests
     public class AdministratoriusIntegrationTests : IDisposable
     {
         private const string ConnectionString =
-            "server=localhost;port=3306;database=ais;username=root;password=;";
+            "server=localhost;port=3306;database=ais;username=root;password=;charset=utf8mb4;";
 
         private const string TestEmailPrefix = "integration.admin.";
         private const string TestEmailDomain = "@example.com";
@@ -38,12 +38,12 @@ namespace Sistema.Tests.Integration_Tests
 
             using var cmd = new MySqlCommand(
                 @"INSERT INTO `administratorius`
-                (`Vardas`, `Pavarde`, `Elektroninis paštas`, `Prisijungimas ID`)
-                VALUES (@vardas, @pavarde, @email, @prisijungimasID)",
+                (`Vardas`, `Pavardė`, `Elektroninis paštas`, `Prisijungimas ID`)
+                VALUES (@vardas, @pavardė, @email, @prisijungimasID)",
                 _conn);
 
             cmd.Parameters.AddWithValue("@vardas", administratorius.Vardas);
-            cmd.Parameters.AddWithValue("@pavarde", administratorius.Pavarde);
+            cmd.Parameters.AddWithValue("@pavardė", administratorius.Pavarde);
             cmd.Parameters.AddWithValue("@email", administratorius.elektroninisPastas);
             cmd.Parameters.AddWithValue("@prisijungimasID", administratorius.prisijungimoID);
 
@@ -52,7 +52,7 @@ namespace Sistema.Tests.Integration_Tests
             Assert.Equal(1, result);
 
             using var selectCmd = new MySqlCommand(
-                @"SELECT `Administratorius ID`, `Vardas`, `Pavarde`,
+                @"SELECT `Administratorius ID`, `Vardas`, `Pavardė`,
                 `Elektroninis paštas`, `Prisijungimas ID`
                 FROM `administratorius`
                 WHERE `Elektroninis paštas` = @email",
@@ -66,7 +66,7 @@ namespace Sistema.Tests.Integration_Tests
             Assert.Single(table.Rows);
 
             Assert.Equal("Milda", table.Rows[0]["Vardas"].ToString());
-            Assert.Equal("Butkiene", table.Rows[0]["Pavarde"].ToString());
+            Assert.Equal("Butkiene", table.Rows[0]["Pavardė"].ToString());
             Assert.Equal(administratorius.elektroninisPastas,
                 table.Rows[0]["Elektroninis paštas"].ToString());
             Assert.Equal(1, Convert.ToInt32(
@@ -85,13 +85,13 @@ namespace Sistema.Tests.Integration_Tests
             using var cmd = new MySqlCommand(
                 @"UPDATE `administratorius`
                 SET `Vardas` = @vardas,
-                    `Pavarde` = @pavarde,
+                    `Pavardė` = @pavardė,
                     `Elektroninis paštas` = @email
                 WHERE `Administratorius ID` = @id",
                 _conn);
 
             cmd.Parameters.AddWithValue("@vardas", "Tomas");
-            cmd.Parameters.AddWithValue("@pavarde", "Kairys-Naujas");
+            cmd.Parameters.AddWithValue("@pavardė", "Kairys-Naujas");
             cmd.Parameters.AddWithValue("@email", updatedEmail);
             cmd.Parameters.AddWithValue("@id", id);
 
@@ -100,7 +100,7 @@ namespace Sistema.Tests.Integration_Tests
             Assert.Equal(1, result);
 
             using var selectCmd = new MySqlCommand(
-                @"SELECT `Vardas`, `Pavarde`, `Elektroninis paštas`
+                @"SELECT `Vardas`, `Pavardė`, `Elektroninis paštas`
                 FROM `administratorius`
                 WHERE `Administratorius ID` = @id",
                 _conn);
@@ -111,7 +111,7 @@ namespace Sistema.Tests.Integration_Tests
 
             Assert.Single(table.Rows);
             Assert.Equal("Tomas", table.Rows[0]["Vardas"].ToString());
-            Assert.Equal("Kairys-Naujas", table.Rows[0]["Pavarde"].ToString());
+            Assert.Equal("Kairys-Naujas", table.Rows[0]["Pavardė"].ToString());
             Assert.Equal(updatedEmail,
                 table.Rows[0]["Elektroninis paštas"].ToString());
         }
@@ -155,7 +155,7 @@ namespace Sistema.Tests.Integration_Tests
                 administratorius.prisijungimoID);
 
             using var cmd = new MySqlCommand(
-                @"SELECT `Vardas`, `Pavarde`
+                @"SELECT `Vardas`, `Pavardė`
                 FROM `administratorius`
                 WHERE `Administratorius ID` = @id",
                 _conn);
@@ -166,7 +166,7 @@ namespace Sistema.Tests.Integration_Tests
 
             Assert.Single(table.Rows);
             Assert.Equal("Ąžuolas", table.Rows[0]["Vardas"].ToString());
-            Assert.Equal("Žemaitis", table.Rows[0]["Pavarde"].ToString());
+            Assert.Equal("Žemaitis", table.Rows[0]["Pavardė"].ToString());
         }
 
         [Fact]
@@ -176,7 +176,7 @@ namespace Sistema.Tests.Integration_Tests
 
             using var cmd = new MySqlCommand(
                 @"INSERT INTO `administratorius`
-                (`Vardas`, `Pavarde`, `Elektroninis paštas`, `Prisijungimas ID`)
+                (`Vardas`, `Pavardė`, `Elektroninis paštas`, `Prisijungimas ID`)
                 VALUES (NULL, NULL, @email, NULL)",
                 _conn);
 
@@ -187,7 +187,7 @@ namespace Sistema.Tests.Integration_Tests
             Assert.Equal(1, result);
 
             using var selectCmd = new MySqlCommand(
-                @"SELECT `Vardas`, `Pavarde`, `Prisijungimas ID`
+                @"SELECT `Vardas`, `Pavardė`, `Prisijungimas ID`
                 FROM `administratorius`
                 WHERE `Elektroninis paštas` = @email",
                 _conn);
@@ -198,7 +198,7 @@ namespace Sistema.Tests.Integration_Tests
 
             Assert.Single(table.Rows);
             Assert.True(table.Rows[0].IsNull("Vardas"));
-            Assert.True(table.Rows[0].IsNull("Pavarde"));
+            Assert.True(table.Rows[0].IsNull("Pavardė"));
             Assert.True(table.Rows[0].IsNull("Prisijungimas ID"));
         }
 
@@ -207,12 +207,12 @@ namespace Sistema.Tests.Integration_Tests
         {
             using var cmd = new MySqlCommand(
                 @"INSERT INTO `administratorius`
-                (`Vardas`, `Pavarde`, `Elektroninis paštas`, `Prisijungimas ID`)
-                VALUES (@vardas, @pavarde, @email, @id)",
+                (`Vardas`, `Pavardė`, `Elektroninis paštas`, `Prisijungimas ID`)
+                VALUES (@vardas, @pavardė, @email, @id)",
                 _conn);
 
             cmd.Parameters.AddWithValue("@vardas", "Jonas");
-            cmd.Parameters.AddWithValue("@pavarde", "Jonaitis");
+            cmd.Parameters.AddWithValue("@pavardė", "Jonaitis");
             cmd.Parameters.Add("@email", MySqlDbType.VarChar).Value = DBNull.Value;
             cmd.Parameters.AddWithValue("@id", 1);
 
@@ -267,12 +267,12 @@ namespace Sistema.Tests.Integration_Tests
         {
             using var cmd = new MySqlCommand(
                 @"INSERT INTO `administratorius`
-                (`Vardas`, `Pavarde`, `Elektroninis paštas`, `Prisijungimas ID`)
-                VALUES (@vardas, @pavarde, @email, @id)",
+                (`Vardas`, `Pavardė`, `Elektroninis paštas`, `Prisijungimas ID`)
+                VALUES (@vardas, @pavardė, @email, @id)",
                 _conn);
 
             cmd.Parameters.AddWithValue("@vardas", vardas);
-            cmd.Parameters.AddWithValue("@pavarde", pavarde);
+            cmd.Parameters.AddWithValue("@pavardė", pavarde);
             cmd.Parameters.AddWithValue("@email", email);
             cmd.Parameters.AddWithValue("@id", prisijungimoID);
 

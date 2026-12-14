@@ -17,22 +17,25 @@ namespace Sistema
         MY_DB db = new MY_DB();
 
         // sukurti funkcija kuri prideda grupes prie duomenu bazes
-        public bool insertGrupe(string grupespavadinimas)
+        public bool insertGrupe(string grupespavadinimas, int studentoID)
         {
-            MySqlCommand command = new MySqlCommand("INSERT INTO `grupė`(`Pavadinimas`) VALUES (@gp)", db.getConnection);
+            MySqlCommand command = new MySqlCommand(
+                "INSERT INTO `grupė`(`Studentas ID`, `Pavadinimas`) VALUES (@studentoID, @gp)",
+                db.getConnection);
 
-            // @gp yra parametrai
-
+            command.Parameters.Add("@studentoID", MySqlDbType.Int32).Value = studentoID;
             command.Parameters.Add("@gp", MySqlDbType.VarChar).Value = grupespavadinimas;
-            
-
-
 
             db.openConnection();
-            int result = command.ExecuteNonQuery();
-            db.closeConnection();
-
-            return result == 1;
+            try
+            {
+                int result = command.ExecuteNonQuery();
+                return result == 1;
+            }
+            finally
+            {
+                db.closeConnection();
+            }
         }
 
         // sukurti funkcija kuri grazina visu grupiu sarasa is duomenu bazes

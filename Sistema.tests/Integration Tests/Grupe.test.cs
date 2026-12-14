@@ -11,7 +11,7 @@ namespace Sistema.Tests.Integration_Tests
     public class GrupeTest : IDisposable
     {
         private readonly string connectionString =
-            "server=localhost;port=3306;database=ais;username=root;password=;";
+            "server=localhost;port=3306;database=ais;username=root;password=;charset=utf8mb4;";
 
         private readonly Sistema.Grupe grupe = new Sistema.Grupe();
 
@@ -48,7 +48,8 @@ namespace Sistema.Tests.Integration_Tests
         {
             Cleanup();
 
-            bool result = grupe.insertGrupe(testGrupesPavadinimas);
+            bool result = grupe.insertGrupe(
+                testGrupesPavadinimas, TestStudentoID);
 
             Assert.True(result);
 
@@ -57,11 +58,15 @@ namespace Sistema.Tests.Integration_Tests
                 connection.Open();
 
                 using (var command = new MySqlCommand(
-                    "SELECT COUNT(*) FROM `grupė` WHERE `Pavadinimas` = @pavadinimas",
+                    "SELECT COUNT(*) FROM `grupė` " +
+                    "WHERE `Pavadinimas` = @pavadinimas AND `Studentas ID` = @studentoId",
                     connection))
                 {
                     command.Parameters.AddWithValue(
                         "@pavadinimas", testGrupesPavadinimas);
+
+                    command.Parameters.AddWithValue(
+                        "@studentoId", TestStudentoID);
 
                     int count = Convert.ToInt32(command.ExecuteScalar());
 

@@ -10,7 +10,7 @@ namespace Sistema.Tests.Integration_Tests
     public class DalykasTest : IDisposable
     {
         private const string ConnectionString =
-            "server=localhost;port=3306;database=ais;username=root;password=;";
+           "server=localhost;port=3306;database=ais;username=root;password=;charset=utf8mb4;";
 
         private const string TestPrefix = "integration.test.dalykas.";
 
@@ -72,8 +72,7 @@ namespace Sistema.Tests.Integration_Tests
             InsertTestDalykas(pavadinimas, 1);
 
             using var cmd = new MySqlCommand(
-                "SELECT `Dalykas ID`, `Pavadinimas`, `Dėstytojas ID` " +
-                "FROM `dalykas` WHERE `Pavadinimas` = @p",
+                "SELECT * FROM `dalykas` WHERE `Pavadinimas` = @p",
                 _conn);
 
             cmd.Parameters.Add("@p", MySqlDbType.VarChar).Value = pavadinimas;
@@ -84,7 +83,7 @@ namespace Sistema.Tests.Integration_Tests
             Assert.Equal(pavadinimas,
                 table.Rows[0]["Pavadinimas"].ToString());
             Assert.Equal(1,
-                Convert.ToInt32(table.Rows[0]["Dėstytojas ID"]));
+                Convert.ToInt32(table.Rows[0][2]));
         }
 
         [Fact]

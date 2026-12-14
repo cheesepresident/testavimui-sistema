@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace Sistema
 {
@@ -15,6 +16,18 @@ namespace Sistema
         public PridetiGrupe()
         {
             InitializeComponent();
+            LoadStudentaiToCombo();
+        }
+
+        private void LoadStudentaiToCombo()
+        {
+            MySqlCommand command = new MySqlCommand(
+                "SELECT `Studentas ID`, CONCAT(`Vardas`, ' ', `Pavardė`) AS PilnasVardas FROM `studentas`");
+            DataTable table = new Studentas().getStudentus(command);
+
+            comboBoxStudentai.DataSource = table;
+            comboBoxStudentai.DisplayMember = "PilnasVardas";
+            comboBoxStudentai.ValueMember = "Studentas ID";
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -26,7 +39,8 @@ namespace Sistema
 
             if (verify())
             {
-                if (grupe.insertGrupe(grupespavadinimas))
+                int studentoID = Convert.ToInt32(comboBoxStudentai.SelectedValue);
+                if (grupe.insertGrupe(grupespavadinimas, studentoID))
                 {
                     MessageBox.Show("Naujas grupė pridėtas", "Pridėti grupę", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -44,14 +58,8 @@ namespace Sistema
             // sukurti funkcija, kuri varify data
             bool verify()
             {
-                if ((textBox1.Text.Trim() == "") )
-                {
-                    return false;
-                }
-                else
-                {
-                    return true;
-                }
+                return textBox1.Text.Trim() != "" &&
+                    comboBoxStudentai.SelectedValue != null;
             }
         }
 
