@@ -9,9 +9,11 @@ namespace Sistema
         public string Vardas { get; set; }
         public string Slaptazodis { get; set; }
         public string Role { get; set; }   // "Studentas", "Destytojas", "Administratorius"
-
+        public Prisijungimas() { }
         public Prisijungimas(int id, string vardas, string slaptazodis, string role)
         {
+            PrisijungimasRules.Validate(id, vardas, slaptazodis, role);
+
             PrisijungimasID = id;
             Vardas = vardas;
             Slaptazodis = slaptazodis;

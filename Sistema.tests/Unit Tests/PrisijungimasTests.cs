@@ -128,7 +128,13 @@ public class PrisijungimasTests
     [Fact]
     public void Validate_PrisijungimasObjectWithInvalidRole_ThrowsArgumentException()
     {
-        var prisijungimas = new Prisijungimas(10, "Aiste", "saugu123", "NeteisingaRole");
+        var prisijungimas = new Prisijungimas
+        {
+            PrisijungimasID = 10,
+            Vardas = "Aiste",
+            Slaptazodis = "saugu123",
+            Role = "NeteisingaRole"
+        };
 
         var ex = Assert.Throws<ArgumentException>(() =>
             PrisijungimasRules.Validate(prisijungimas));

@@ -7,18 +7,94 @@ using System.Text.RegularExpressions;
 using MySql.Data.MySqlClient;
 using System.Data;
 using System.Net.Mail;
+
 namespace Sistema
 {
     public class Studentas
     {
         private const int MySqlDuplicateEntryError = 1062;
+
+        private string _vardas = string.Empty;
+        private string _pavarde = string.Empty;
+        private string _elPastas = string.Empty;
+        private string _grupesId = string.Empty;
+
         public int StudentasID { get; set; }
-        public string Vardas { get; set; }
-        public string Pavarde { get; set; }
-        public  string ElPastas { get; set; }
-        public string GrupesId { get; set; }
+
+        public string Vardas
+        {
+            get => _vardas;
+            set
+            {
+                string normalized = StudentasRules.NormalizeName(value);
+                if (string.IsNullOrWhiteSpace(normalized) || !StudentasRules.NameRegex.IsMatch(normalized))
+                    throw new ArgumentException("Vardas turi būti 2–50 simbolių ir sudarytas tik iš raidžių.", nameof(Vardas));
+
+                _vardas = normalized;
+            }
+        }
+
+        public string Pavarde
+        {
+            get => _pavarde;
+            set
+            {
+                string normalized = StudentasRules.NormalizeName(value);
+                if (string.IsNullOrWhiteSpace(normalized) || !StudentasRules.NameRegex.IsMatch(normalized))
+                    throw new ArgumentException("Pavardė turi būti 2–50 simbolių ir sudaryta tik iš raidžių.", nameof(Pavarde));
+
+                _pavarde = normalized;
+            }
+        }
+
+        public string ElPastas
+        {
+            get => _elPastas;
+            set
+            {
+                string normalized = StudentasRules.NormalizeEmail(value);
+                if (string.IsNullOrWhiteSpace(normalized) || normalized.Length > 100 || !StudentasRules.IsValidEmailFormat(normalized))
+                    throw new ArgumentException("Netinkamas elektroninio pašto formatas.", nameof(ElPastas));
+
+                _elPastas = normalized;
+            }
+        }
+
+        public string GrupesId
+        {
+            get => _grupesId;
+            set
+            {
+                string trimmed = (value ?? string.Empty).Trim();
+                if (!string.IsNullOrEmpty(trimmed) && trimmed.Length > 20)
+                    throw new ArgumentException("Grupės ID negali viršyti 20 simbolių.", nameof(GrupesId));
+
+                _grupesId = trimmed;
+            }
+        }
 
         MY_DB db = new MY_DB();
+
+        public Studentas()
+        {
+        }
+
+        public Studentas(string vardas, string pavarde, string elPastas, string grupesId = "")
+            : this(0, vardas, pavarde, elPastas, grupesId)
+        {
+        }
+
+        public Studentas(int studentasId, string vardas, string pavarde, string elPastas, string grupesId = "")
+        {
+            if (studentasId < 0)
+                throw new ArgumentOutOfRangeException(nameof(studentasId), "Studento ID negali būti neigiamas.");
+
+            StudentasID = studentasId;
+            Vardas = vardas;
+            Pavarde = pavarde;
+            ElPastas = elPastas;
+            GrupesId = grupesId;
+        }
 
         // sukurti funkcija kuri prideda studenta prie duomenu bazes
         public bool insertStudentas(string vardas, string pavarde, string elpastas)
@@ -124,12 +200,13 @@ namespace Sistema
             return table;
         }
     }
-     public static class StudentasRules
+
+    public static class StudentasRules
     {
         private static readonly MY_DB db = new MY_DB();
 
         // Leidžiamos tik lietuviškos ir lotyniškos raidės, tarpai ir brūkšneliai
-        private static readonly Regex NameRegex = new Regex(@"^[\p{L}\s\-]{2,50}$", RegexOptions.Compiled);
+        internal static readonly Regex NameRegex = new Regex(@"^[\p{L}\s\-]{2,50}$", RegexOptions.Compiled);
 
         public static string NormalizeName(string value)
         {
@@ -267,6 +344,4 @@ namespace Sistema
             }
         }
     }
-
-    }
-   
+}

@@ -11,9 +11,11 @@ namespace Sistema
     public class Pazymys
     {
         MY_DB db = new MY_DB();
-        
+
         public DataTable GetPazymiai(MySqlCommand command)
         {
+            ArgumentNullException.ThrowIfNull(command);
+
             command.Connection = db.getConnection;
             MySqlDataAdapter adapter = new MySqlDataAdapter(command);
             DataTable table = new DataTable();
@@ -21,9 +23,10 @@ namespace Sistema
             return table;
         }
 
-
         public bool InsertPazymys(int studentasId, int dalykasId, int pazymysReiksme)
         {
+            PazymysRules.ValidateInsertInput(studentasId, dalykasId, pazymysReiksme);
+
             MySqlCommand cmd = new MySqlCommand(
                 "INSERT INTO `pažymys`(`Dėstytojo įvestas pažymys`, `Dalykas ID`, `Studentas ID`) " +
                 "VALUES (@p, @dalykasId, @studentasId)",
@@ -34,15 +37,21 @@ namespace Sistema
             cmd.Parameters.Add("@studentasId", MySqlDbType.Int32).Value = studentasId;
 
             db.openConnection();
-            bool ok = cmd.ExecuteNonQuery() == 1;
-            db.closeConnection();
-            return ok;
+            try
+            {
+                int affectedRows = cmd.ExecuteNonQuery();
+                return PazymysRules.WasSingleRowAffected(affectedRows);
+            }
+            finally
+            {
+                db.closeConnection();
+            }
         }
-
-
 
         public bool DeletePazymys(int studentasId, int dalykasId, int pazymysReiksme)
         {
+            PazymysRules.ValidateInsertInput(studentasId, dalykasId, pazymysReiksme);
+
             MySqlCommand cmd = new MySqlCommand(
                 "DELETE FROM `pažymys` " +
                 "WHERE `Studentas ID` = @studentasId " +
@@ -56,13 +65,19 @@ namespace Sistema
             cmd.Parameters.Add("@paz", MySqlDbType.Int32).Value = pazymysReiksme;
 
             db.openConnection();
-            bool ok = cmd.ExecuteNonQuery() == 1;
-            db.closeConnection();
-            return ok;
+            try
+            {
+                int affectedRows = cmd.ExecuteNonQuery();
+                return PazymysRules.WasSingleRowAffected(affectedRows);
+            }
+            finally
+            {
+                db.closeConnection();
+            }
         }
-
     }
- public static class PazymysRules
+
+    public static class PazymysRules
     {
         public const int MinPazymys = 1;
         public const int MaxPazymys = 10;
