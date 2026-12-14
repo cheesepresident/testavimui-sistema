@@ -9,7 +9,7 @@ public class RolesIntegrationTests : IDisposable
 {
     private const string ConnectionString = "server=localhost;port=3306;database=ais;username=root;password=;";
 
-    private const int TestUserId = 99950;
+    private readonly int TestUserId = Random.Shared.Next(900_000, 999_999);
     private readonly MySqlConnection _conn;
 
     public RolesIntegrationTests()
