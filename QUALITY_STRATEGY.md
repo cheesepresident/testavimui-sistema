@@ -4,15 +4,15 @@
 
 Daugiausia dėmesio skiriame toms sistemos vietoms, kur gedimas pridarytų daugiausia žalos duomenims arba saugumui. Mūsų sistemoje išskiriame 3 kritines dalis:
 
-## 2. Prisijungimas (Prisijungimas, PrisijungimasRules)
+### 1. Prisijungimas (Prisijungimas, PrisijungimasRules)
 
 Jei neveiks, žmogus nepateks į sistemą. Tikriname normalius duomenis, slaptažodžio ilgio ribas (4–20 simbolių) ir blogas įvestis (null, tušti laukai, per trumpas/ilgas slaptažodis).
 
-## 3. Rolės (Roles)
+### 2. Rolės (Roles)
 
 Jei suveiks blogai, žmogus gaus ne savo teises. Tikriname Administratorius, Dėstytojas, Studentas, atvejį be rolės (null) ir klaidingas reikšmes.
 
-## 4. Pažymiai (Pazymys, PazymysRules)
+### 3. Pažymiai (Pazymys, PazymysRules)
 
 Klaida tiesiogiai sugadina studento rezultatą. Tikriname įprastus pažymius, ribas (1 ir 10), vieno iš kelių vienodų pažymių ištrynimą bei klaidingus skaičius.
 
