@@ -291,18 +291,18 @@ var assemblies = [
     "name": "Sistema",
     "classes": [
       { "name": "Sistema.Administratorius", "rp": "Sistema_Administratorius.html", "cl": 7, "ucl": 0, "cal": 7, "tl": 24, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Sistema.Dalykas", "rp": "Sistema_Dalykas.html", "cl": 36, "ucl": 7, "cal": 43, "tl": 91, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Sistema.Dalykas", "rp": "Sistema_Dalykas.html", "cl": 36, "ucl": 7, "cal": 43, "tl": 89, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Sistema.Destytojas", "rp": "Sistema_Destytojas.html", "cl": 49, "ucl": 3, "cal": 52, "tl": 102, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Sistema.Grupe", "rp": "Sistema_Grupe.html", "cl": 43, "ucl": 0, "cal": 43, "tl": 87, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Sistema.Grupe", "rp": "Sistema_Grupe.html", "cl": 49, "ucl": 0, "cal": 49, "tl": 90, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Sistema.MY_DB", "rp": "Sistema_MY_DB.html", "cl": 16, "ucl": 0, "cal": 16, "tl": 43, "cb": 2, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Sistema.Pazymys", "rp": "Sistema_Pazymys.html", "cl": 37, "ucl": 0, "cal": 37, "tl": 87, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Sistema.PazymysRules", "rp": "Sistema_PazymysRules.html", "cl": 10, "ucl": 0, "cal": 10, "tl": 87, "cb": 8, "tb": 8, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Sistema.Prisijungimas", "rp": "Sistema_Prisijungimas.html", "cl": 11, "ucl": 0, "cal": 11, "tl": 76, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Sistema.PrisijungimasRules", "rp": "Sistema_PrisijungimasRules.html", "cl": 34, "ucl": 0, "cal": 34, "tl": 76, "cb": 14, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Sistema.Pazymys", "rp": "Sistema_Pazymys.html", "cl": 46, "ucl": 0, "cal": 46, "tl": 102, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Sistema.PazymysRules", "rp": "Sistema_PazymysRules.html", "cl": 10, "ucl": 0, "cal": 10, "tl": 102, "cb": 8, "tb": 8, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Sistema.Prisijungimas", "rp": "Sistema_Prisijungimas.html", "cl": 13, "ucl": 0, "cal": 13, "tl": 78, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Sistema.PrisijungimasRules", "rp": "Sistema_PrisijungimasRules.html", "cl": 34, "ucl": 0, "cal": 34, "tl": 78, "cb": 14, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Sistema.Properties.Resources", "rp": "Sistema_Resources.html", "cl": 0, "ucl": 15, "cal": 15, "tl": 63, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Sistema.Roles", "rp": "Sistema_Roles.html", "cl": 19, "ucl": 0, "cal": 19, "tl": 43, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Sistema.Studentas", "rp": "Sistema_Studentas.html", "cl": 55, "ucl": 18, "cal": 73, "tl": 272, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Sistema.StudentasRules", "rp": "Sistema_StudentasRules.html", "cl": 86, "ucl": 2, "cal": 88, "tl": 272, "cb": 35, "tb": 38, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Sistema.Studentas", "rp": "Sistema_Studentas.html", "cl": 55, "ucl": 18, "cal": 73, "tl": 273, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Sistema.StudentasRules", "rp": "Sistema_StudentasRules.html", "cl": 86, "ucl": 2, "cal": 88, "tl": 273, "cb": 35, "tb": 38, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
 ];
 
@@ -317,7 +317,7 @@ var riskHotspotMetrics = [
 
 var riskHotspots = [
   {
-    "assembly": "Sistema", "class": "Sistema.StudentasRules", "reportPath": "Sistema_StudentasRules.html", "methodName": "ValidateCommonFields(System.String,System.String,System.String,System.String)", "methodShortName": "ValidateCommonFields(...)", "fileIndex": 0, "line": 183,
+    "assembly": "Sistema", "class": "Sistema.StudentasRules", "reportPath": "Sistema_StudentasRules.html", "methodName": "ValidateCommonFields(System.String,System.String,System.String,System.String)", "methodShortName": "ValidateCommonFields(...)", "fileIndex": 0, "line": 186,
     "metrics": [
       { "value": 18, "exceeded": false },
       { "value": 18, "exceeded": true },
