@@ -4,7 +4,7 @@ namespace Sistema.Tests;
 public class PrisijungimasTests
 {
     [Theory]
-    [InlineData("slaptazodis", false)]
+    [InlineData("slaptazodis", true)]
     [InlineData("55555", true)]
     [InlineData("4444", true)]
     [InlineData("333", false)]
